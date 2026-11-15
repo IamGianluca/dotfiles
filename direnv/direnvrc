@@ -25,7 +25,7 @@ layout_uv() {
     export UV_ACTIVE=1
     PATH_add "$VIRTUAL_ENV/bin"
     
-    log_success "Activated uv virtual environment: $venv_path"
+    log_status "Activated uv virtual environment: $venv_path"
 }
 
 layout_poetry() {
@@ -44,7 +44,7 @@ layout_poetry() {
     export POETRY_ACTIVE=1
     PATH_add "$venv_path/bin"
     
-    log_success "Activated Poetry virtual environment: $venv_path"
+    log_status "Activated Poetry virtual environment: $venv_path"
 }
 
 # just to check later, if this file was indeed sourced
