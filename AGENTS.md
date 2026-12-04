@@ -65,7 +65,7 @@ Both link targets point at this repo directly rather than chaining through `~/.a
 
 Every `SKILL.md` needs both `name` and `description` frontmatter; pi and Claude Code both require them.
 
-### pi (`pi/agent/`)
+### pi (`pi/agent/`, Linux only)
 
 Agent-specific config: `AGENTS.md` (global instructions), `settings.json`, and TypeScript extensions. `AGENTS.md` stays pi-only — Claude Code reads `CLAUDE.md`, not `AGENTS.md`, and pi's much smaller system prompt makes always-on design guidance worth its context cost there in a way it isn't for Claude.
 
@@ -85,13 +85,13 @@ Shell scripts placed at `~/.local/bin/statusbar/` that feed system stats (batter
 
 | Symlink | Source |
 |---|---|
-| `~/.tmux.conf` | `tmux/tmux.conf` |
+| `~/.tmux.conf` | `tmux/tmux.conf` (Linux only) |
 | `~/.zshrc` | `zsh/zshrc` |
 | `~/.zshenv` | `zsh/zshenv` |
 | `~/.p10k.zsh` | `zsh/p10k.zsh` |
 | `~/.gitconfig` | `git/gitconfig` |
 | `~/.config/nvim` | `nvim/` |
-| `~/.config/ghostty/config` | `ghostty/config` |
+| `~/.config/ghostty/config` | `ghostty/config` (Linux only) |
 | `~/.config/direnv/direnvrc` | `direnv/direnvrc` |
 | `~/.claude/CLAUDE.md` | `claude/CLAUDE.md` |
 | `~/.claude/settings.json` | `claude/settings.json` |

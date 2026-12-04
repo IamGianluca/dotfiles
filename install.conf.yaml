@@ -10,24 +10,29 @@
   - ~/.agents/skills
   - ~/.claude
   - ~/.claude/skills
-  - ~/.pi/agent
   - ~/.config/nvim
-  - ~/.config/ghostty
   - ~/.config/hunk
   - ~/.config/direnv
-  - ~/.config/systemd/user/xdg-desktop-portal-gtk.service.d
   - ~/.zfunc
   - ~/.local/bin
 
+# Linux-only parent directories come from `create: true` on their links,
+# since the create directive can't be conditioned on the OS.
 - link:
-    ~/.tmux.conf: tmux/tmux.conf
-    ~/.config/ghostty/config: ghostty/config
-    ~/.config/jj/config.toml: 
+    # tmux and Ghostty: Linux only (macOS uses Rex)
+    ~/.tmux.conf:
+      if: &linux '[ "$(uname)" = Linux ]'
+      path: tmux/tmux.conf
+    ~/.config/ghostty/config:
+      if: *linux
+      create: true
+      path: ghostty/config
+    ~/.config/jj/config.toml:
       force: true
       path: jj/config.toml
     ~/.config/hunk/config.toml: hunk/config.toml
     ~/.config/gtk-4.0:
-      if: &linux '[ "$(uname)" = Linux ]'
+      if: *linux
       force: true
       path: gtk-4.0/
     ~/.zshrc: 
@@ -71,13 +76,20 @@
     ~/.claude/skills/testing:
       force: true
       path: skills/testing/
+    # pi: Linux only
     ~/.pi/agent/AGENTS.md:
+      if: *linux
+      create: true
       force: true
       path: pi/agent/AGENTS.md
     ~/.pi/agent/settings.json:
+      if: *linux
+      create: true
       force: true
       path: pi/agent/settings.json
     ~/.pi/agent/extensions:
+      if: *linux
+      create: true
       force: true
       path: pi/agent/extensions/
     ~/.config/nvim: 
@@ -113,6 +125,7 @@
       path: dwmblocks-async/config.h
     ~/.config/systemd/user/xdg-desktop-portal-gtk.service.d/restart.conf:
       if: *linux
+      create: true
       path: systemd/xdg-desktop-portal-gtk-restart.conf
     ~/.local/bin/statusbar:
       if: *linux
