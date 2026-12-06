@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.8.0",
   "theme": "gruvbox-dark-hard/gruvbox-dark-hard",
   "packages": [
     "git:github.com/hasit/pi-community-themes",
@@ -22,7 +22,8 @@
       ],
       "prompts": [],
       "themes": []
-    }
+    },
+    "https://github.com/earendil-works/pi-claude-code"
   ],
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
