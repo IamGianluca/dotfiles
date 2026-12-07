@@ -1,3 +1,4 @@
 nvim/lazy-lock.json
 *.log
 .claude/settings.local.json
+.DS_Store
