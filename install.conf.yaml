@@ -27,6 +27,12 @@
       if: *linux
       create: true
       path: ghostty/config
+    # Rex: macOS only. Its theme can't be set from init.lua; import
+    # rex/themes/gruvbox-dark through the app once per machine.
+    ~/.config/rex/init.lua:
+      if: '[ "$(uname)" = Darwin ]'
+      create: true
+      path: rex/init.lua
     ~/.config/jj/config.toml:
       force: true
       path: jj/config.toml

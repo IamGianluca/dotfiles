@@ -73,6 +73,10 @@ Agent-specific config: `AGENTS.md` (global instructions), `settings.json`, and T
 
 Defines custom `layout_uv` and `layout_poetry` functions for Python virtual environments. Projects using these layouts need a `.envrc` with e.g. `layout uv` or `layout poetry`.
 
+### Rex (`rex/`, macOS only)
+
+`init.lua` holds keybindings (tmux-style, prefix `Ctrl+A`) and is symlinked to `~/.config/rex/init.lua`. Rex has no config-file theme setting: imported themes live in macOS preferences (`Workspace.customThemes` in `com.superlogical.rex`). `rex/themes/gruvbox-dark` is the Ghostty-format source; import it once per machine through Rex's settings.
+
 ### Tmux (`tmux/tmux.conf`)
 
 Prefix is `Ctrl+A`. Uses tpm for plugins. Session persistence via tmux-resurrect + tmux-continuum (auto-restore on boot). OSC52 clipboard support via tmux-yank.
@@ -93,6 +97,7 @@ Shell scripts placed at `~/.local/bin/statusbar/` that feed system stats (batter
 | `~/.config/nvim` | `nvim/` |
 | `~/.config/ghostty/config` | `ghostty/config` (Linux only) |
 | `~/.config/direnv/direnvrc` | `direnv/direnvrc` |
+| `~/.config/rex/init.lua` | `rex/init.lua` (macOS only) |
 | `~/.claude/CLAUDE.md` | `claude/CLAUDE.md` |
 | `~/.claude/settings.json` | `claude/settings.json` |
 | `~/.claude/skills/<skill>` | `skills/<skill>/` (one link per skill) |
