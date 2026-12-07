@@ -1,11 +1,12 @@
 #!/bin/bash
 
-vol=$(pactl list sinks | perl -000ne 'if(/#1/){/(Volume:.*)/; print "$1\n"}' | tr ' ' '\n' | grep -m1 '%' | tr -d '%')
-if [ -z "$vol" ]; then
-	vol=$(pactl list sinks | tr ' ' '\n' | grep -m1 '%' | tr -d '%')
-fi
+# wpctl talks to PipeWire directly and reports the default sink, e.g.
+# "Volume: 0.45", with " [MUTED]" appended when muted.
+out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)
+[ -n "$out" ] || exit 0
 
-vol_status=$(pactl list sinks | grep 'Mute: yes')
+vol=$(awk '{ printf "%d", $2 * 100 + 0.5 }' <<<"$out")
+vol_status=$(grep -o 'MUTED' <<<"$out")
 
 if [ -n "$vol_status" ]
 then
