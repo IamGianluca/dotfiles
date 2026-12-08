@@ -77,6 +77,14 @@ Defines custom `layout_uv` and `layout_poetry` functions for Python virtual envi
 
 `init.lua` holds keybindings (tmux-style, prefix `Ctrl+A`) and is symlinked to `~/.config/rex/init.lua`. Rex has no config-file theme setting: imported themes live in macOS preferences (`Workspace.customThemes` in `com.superlogical.rex`). `rex/themes/gruvbox-dark` is the Ghostty-format source; import it once per machine through Rex's settings.
 
+### Manual Installs (`tlp/`, `xorg/`, `darkreader/`)
+
+These are tracked here but not handled by `install.conf.yaml`, because their destinations are root-owned or live inside an app's own settings. Copy them by hand, then use `diff` to detect drift:
+
+- `tlp/tlp.d/99-battery.conf` → `/etc/tlp.d/` — battery charge thresholds (start at 75%, stop at 80%).
+- `xorg/30-touchpad.conf` → `/etc/X11/xorg.conf.d/` — libinput tapping and pointer speed.
+- `darkreader/gruvbox-dark.json` → imported in the Dark Reader extension's settings (like the Rex theme, the browser owns the config; no file to symlink).
+
 ### Tmux (`tmux/tmux.conf`)
 
 Prefix is `Ctrl+A`. Uses tpm for plugins. Session persistence via tmux-resurrect + tmux-continuum (auto-restore on boot). OSC52 clipboard support via tmux-yank.
