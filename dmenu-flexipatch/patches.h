@@ -13,11 +13,36 @@
  */
 #define BARPADDING_PATCH 1
 
+/* This patch adds proper support for Right-To-Left (RTL) languages, such as Hebrew,
+ * Arabic, and Farsi.
+ *
+ * Texts combining both RTL and LTR languages are displayed correctly. This is
+ * achieved using the GNU FriBiDi library, which is an additional dependency for
+ * this patch.
+ *
+ * You need to uncomment the corresponding line in config.mk to use the fribidi library.
+ * https://tools.suckless.org/dmenu/patches/bidi/
+ */
+#define BIDI_PATCH 0
+
 /* This patch adds a border around the dmenu window. It is intended to be used with the center
  * or xyw patches, to make the menu stand out from similarly coloured windows.
  * http://tools.suckless.org/dmenu/patches/border/
  */
 #define BORDER_PATCH 0
+
+/* The caret scheme patch, a.k.a. colored caret patch, adds the option to change the color
+ * of the caret via the SchemeCaret color scheme.
+ *
+ * https://tools.suckless.org/dmenu/patches/colored-caret/
+ */
+#define CARET_SCHEME_PATCH 0
+
+/* By default the caret in dmenu has a width of 2 pixels. This patch makes that configurable
+ * as well as overridable via a command line option.
+ * https://github.com/DarkSamus669/dmenu-patches/blob/main/dmenu-caretwidth-5.2.diff
+ */
+#define CARET_WIDTH_PATCH 0
 
 /* This patch makes dmenu case-insensitive by default, replacing the
  * case-insensitive -i option with a case sensitive -s option.
@@ -30,18 +55,16 @@
  */
 #define CENTER_PATCH 0
 
-/* This patch enables color emoji in dmenu by removing a workaround for a BadLength error
- * in the Xft library when color glyphs are used.
- * To enable this you will need an updated Xft library that can handle color glyphs otherwise
- * the program will crash on encountering such characters. Note that you will also need a font
- * that provides color emojis for this to work.
- */
-#define COLOR_EMOJI_PATCH 0
-
 /* Minor patch to enable the use of Ctrl+v (XA_PRIMARY) and Ctrl+Shift+v (CLIPBOARD) to paste.
  * By default dmenu only supports Ctrl+y and Ctrl+Shift+y to paste.
  */
 #define CTRL_V_TO_PASTE_PATCH 0
+
+/* This patch dyamically changes the size of the dmenu window based on how many items are
+ * drawn in a vertical view. For this to work set a higher maximum of lines, e.g. -l 500.
+ * https://gist.github.com/mircodz/1d9b88db958089bb08adbf45eb53b66f
+ */
+#define DYNAMIC_HEIGHT_PATCH 0
 
 /* This patch adds a flag (-dy) which makes dmenu run the command given to it whenever input
  * is changed with the current input as the last argument and update the option list according
@@ -59,17 +82,17 @@
  */
 #define EMOJI_HIGHLIGHT_PATCH 0
 
-/* This patch make it so that fuzzy matches gets highlighted and is therefore meant
- * to be used together with the fuzzymatch patch.
- * https://tools.suckless.org/dmenu/patches/fuzzyhighlight/
- */
-#define FUZZYHIGHLIGHT_PATCH 0
-
 /* This patch adds support for fuzzy-matching to dmenu, allowing users to type non-consecutive
  * portions of the string to be matched.
  * https://tools.suckless.org/dmenu/patches/fuzzymatch/
  */
 #define FUZZYMATCH_PATCH 0
+
+/* Adds fzf-like functionality for dmenu.
+ * Refer to https://github.com/DAFF0D11/dafmenu/ for documentation and example use cases.
+ * https://github.com/DAFF0D11/dafmenu/blob/master/patches/dmenu-fzfexpect-5.1.diff
+ */
+#define FZFEXPECT_PATCH 0
 
 /* Allows dmenu's entries to be rendered in a grid by adding a new -g flag to specify
  * the number of grid columns. The -g and -l options can be used together to create a
@@ -85,8 +108,13 @@
 #define GRIDNAV_PATCH 0
 
 /* This patch highlights the individual characters of matched text for each dmenu list entry.
- * The fuzzy highlight patch takes precedence over this patch.
+ * If combined with the fuzzymatch patch then fuzzy highlight will be used for highlighting
+ * depending on whether fuzzy matching is enabled.
+ *
+ * Known issue: highlighting does not work properly when pango markup is used
+ *
  * https://tools.suckless.org/dmenu/patches/highlight/
+ * https://tools.suckless.org/dmenu/patches/fuzzyhighlight/
  */
 #define HIGHLIGHT_PATCH 0
 
@@ -105,24 +133,17 @@
  */
 #define INITIALTEXT_PATCH 0
 
+/* Adds support for input methods (fctix, ibus, etc.) allowing the user to change the
+ * keyboard layout while dmenu is open.
+ * https://github.com/bakkeby/dmenu-flexipatch/pull/22
+ */
+#define INPUTMETHOD_PATCH 0
+
 /* This patch adds a flag which will cause dmenu to select an item immediately if there
  * is only one matching option left.
  * https://tools.suckless.org/dmenu/patches/instant/
  */
 #define INSTANT_PATCH 0
-
-/* This patch adds basic support for json files.
- * This patch depends on the jansson library. Uncomment the relevant line in config.mk when
- * enabling this patch.
- *
- * This patch is not compatible with the multi-selection, printinputtext, pipeout and
- * non-blocking stdin patches.
- * The multi-selection patch takes precedence over this patch.
- * This patch takes precedence over non-blocking stdin, pipeout and printintputtext patches.
- *
- * https://tools.suckless.org/dmenu/patches/json/
- */
-#define JSON_PATCH 0
 
 /* This patch adds a '-h' option which sets the minimum height of a dmenu line. This helps
  * integrate dmenu with other UI elements that require a particular vertical size.
@@ -150,6 +171,11 @@
  */
 #define MOUSE_SUPPORT_PATCH 0
 
+/* Expands the above to support mouse hovering.
+ * https://tools.suckless.org/dmenu/patches/mouse-support/
+ */
+#define MOTION_SUPPORT_PATCH 0
+
 /* Without this patch when you press Ctrl+Enter dmenu just outputs current item and it is not
  * possible to undo that.
  * With this patch dmenu will output all selected items only on exit. It is also possible to
@@ -171,6 +197,12 @@
  * https://tools.suckless.org/dmenu/patches/navhistory/
  */
 #define NAVHISTORY_PATCH 0
+
+/* This patch adds back in the workaround for a BadLength error in the Xft library when color
+ * glyphs are used. This is for systems that do not have an updated version of the Xft library
+ * (or generally prefer monochrome fonts).
+ */
+#define NO_COLOR_EMOJI_PATCH 0
 
 /* Adds the -S option to disable sorting menu items after matching. Useful, for example, when menu
  * items are sorted by their frequency of use (using an external cache) and the most frequently
@@ -205,14 +237,7 @@
  * Note that the pango patch is incompatible with the scroll patch and will result in
  * compilation errors if both are enabled.
  *
- * Note that the pango patch does not protect against the BadLength error from Xft
- * when color glyphs are used, which means that dmenu will crash if color emoji is used.
- *
- * If you need color emoji then you may want to install this patched library from the AUR:
- * https://aur.archlinux.org/packages/libxft-bgra/
- *
- * A long term fix for the libXft library is pending approval of this pull request:
- * https://gitlab.freedesktop.org/xorg/lib/libxft/-/merge_requests/1
+ * Known issue: not compatible with the scroll patch
  *
  * Also see:
  * https://developer.gnome.org/pygtk/stable/pango-markup-language.html
@@ -273,6 +298,12 @@
  */
 #define PRINTINPUTTEXT_PATCH 0
 
+/* This patch adds a flag (-q) which makes dmenu not show any items if the search string is
+ * empty.
+ * https://github.com/baskerville/dmenu_qxyw/blob/master/dmenu_qxyw-hg.diff
+ */
+#define QUIET_PATCH 0
+
 /* This patch adds a new flag to dmenu with which text input will be rejected if it would
  * result in no matching item.
  * https://tools.suckless.org/dmenu/patches/reject-no-match/
@@ -300,9 +331,19 @@
 
 /* This patch adds support for text scrolling and no longer appends '...' for long input as
  * it can handle long text.
+ *
+ * Known issue: not compatible with the pango patch
+ *
  * https://tools.suckless.org/dmenu/patches/scroll/
  */
 #define SCROLL_PATCH 0
+
+/* This patch adds -d and -D flags which separates the input into two halves; one half to be
+ * displayed in dmenu and the other to be printed to stdout. This patch takes precedence over
+ * the TSV patch.
+ * https://tools.suckless.org/dmenu/patches/separator/
+ */
+#define SEPARATOR_PATCH 0
 
 /* This patch allows the symbols, which are printed in dmenu to indicate that either the input
  * is too long or there are too many options to be shown in dmenu in one line, to be defined.
@@ -324,6 +365,31 @@
  * https://tools.suckless.org/dmenu/patches/vertfull/
  */
 #define VERTFULL_PATCH 0
+
+/* This patch adds basic vi mode capabilities to dmenu.
+ *   - movements inside typed text with [h|l|w|b|e|0|$]
+ *   - movements through list with [j|k|g|G|C-d|C-u]
+ *   - standard insertions with [a|A|i|I]
+ *   - paste after|before cursor with [p|P], use ctrl to use clipboard
+ *   - delete from cursor to eol with D
+ *   - delete the character under cursor with x
+ *   - Enter and Tab will work like normal
+ *
+ * https://tools.suckless.org/dmenu/patches/vi-mode/
+ */
+#define VI_MODE_PATCH 0
+
+/* This patch adds an optional value to the -vi command line option introduced by the
+ * vi mode patch.
+ *
+ * With this we have the following command line options:
+ *   -vi   - enable vi mode, with start_mode setting determining insert or normal mode
+ *   -vi 0 - enable vi mode starting in insert mode
+ *   -vi 1 - enable vi mode starting in normal mode
+ *
+ * This patch is made by https://github.com/nimaaskarian
+ */
+#define VI_MODE_RUNTIME_STARTING_MODE_PATCH 0
 
 /* Adds extended window manager hints such as _NET_WM_WINDOW_TYPE and _NET_WM_WINDOW_TYPE_DOCK.
  * https://github.com/Baitinq/dmenu/blob/master/patches/dmenu-wm_type.diff

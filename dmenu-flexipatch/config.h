@@ -5,6 +5,9 @@ static int topbar = 1;                      /* -b  option; if 0, dmenu appears a
 #if ALPHA_PATCH
 static int opacity = 1;                     /* -o  option; if 0, then alpha is disabled */
 #endif // ALPHA_PATCH
+#if CARET_WIDTH_PATCH
+static int caret_width = 2;                 /* -cw option; set default caret width */
+#endif // CARET_WIDTH_PATCH
 #if FUZZYMATCH_PATCH
 static int fuzzy = 1;                       /* -F  option; if 0, dmenu doesn't use fuzzy matching */
 #endif // FUZZYMATCH_PATCH
@@ -22,12 +25,15 @@ static int min_width = 500;                 /* minimum width when centered */
 static const int vertpad = 10;              /* vertical padding of bar */
 static const int sidepad = 10;              /* horizontal padding of bar */
 #endif // BARPADDING_PATCH
+#if QUIET_PATCH
+static int quiet = 0;                       /* -q  option; if 1, dmenu will not show any items if the search string is empty */
+#endif // QUIET_PATCH
 #if RESTRICT_RETURN_PATCH
 static int restrict_return = 0;             /* -1 option; if 1, disables shift-return and ctrl-return */
 #endif // RESTRICT_RETURN_PATCH
 /* -fn option overrides fonts[0]; default X11 font or font set */
 #if PANGO_PATCH
-static char font[] = "monospace 10";
+static char *font = "monospace 10";
 #else
 #if XRESOURCES_PATCH
 static char *fonts[] =
@@ -64,10 +70,10 @@ static const unsigned int alphas[][3]      = {
 	#if MORECOLOR_PATCH
 	[SchemeMid] = { OPAQUE, baralpha, borderalpha },
 	#endif // MORECOLOR_PATCH
-	#if HIGHLIGHT_PATCH || FUZZYHIGHLIGHT_PATCH
+	#if HIGHLIGHT_PATCH
 	[SchemeSelHighlight] = { OPAQUE, baralpha, borderalpha },
 	[SchemeNormHighlight] = { OPAQUE, baralpha, borderalpha },
-	#endif // HIGHLIGHT_PATCH | FUZZYHIGHLIGHT_PATCH
+	#endif // HIGHLIGHT_PATCH
 	#if HIGHPRIORITY_PATCH
 	[SchemeHp] = { OPAQUE, baralpha, borderalpha },
 	#endif // HIGHPRIORITY_PATCH
@@ -79,6 +85,12 @@ static const unsigned int alphas[][3]      = {
 	[SchemeBlue] = { OPAQUE, baralpha, borderalpha },
 	[SchemePurple] = { OPAQUE, baralpha, borderalpha },
 	#endif // EMOJI_HIGHLIGHT_PATCH
+	#if VI_MODE_PATCH
+	[SchemeCursor] = { OPAQUE, baralpha, borderalpha },
+	#endif // VI_MODE_PATCH
+	#if CARET_SCHEME_PATCH
+	[SchemeCaret] = { OPAQUE, baralpha, borderalpha },
+	#endif // CARET_SCHEME_PATCH
 };
 #endif // ALPHA_PATCH
 
@@ -97,10 +109,10 @@ char *colors[][2] = {
 	#if MORECOLOR_PATCH
 	[SchemeMid]  = { "#eeeeee", "#770000" },
 	#endif // MORECOLOR_PATCH
-	#if HIGHLIGHT_PATCH || FUZZYHIGHLIGHT_PATCH
+	#if HIGHLIGHT_PATCH
 	[SchemeSelHighlight]  = { "#ffc978", "#005577" },
 	[SchemeNormHighlight] = { "#ffc978", "#222222" },
-	#endif // HIGHLIGHT_PATCH | FUZZYHIGHLIGHT_PATCH
+	#endif // HIGHLIGHT_PATCH
 	#if HIGHPRIORITY_PATCH
 	[SchemeHp]   = { "#bbbbbb", "#333333" },
 	#endif // HIGHPRIORITY_PATCH
@@ -112,6 +124,12 @@ char *colors[][2] = {
 	[SchemeBlue]   = { "#ffffff", "#5280e0" },
 	[SchemePurple] = { "#ffffff", "#9952e0" },
 	#endif // EMOJI_HIGHLIGHT_PATCH
+	#if VI_MODE_PATCH
+	[SchemeCursor] = { "#222222", "#bbbbbb" },
+	#endif // VI_MODE_PATCH
+	#if CARET_SCHEME_PATCH
+	[SchemeCaret] = { "#eeeeee", "#222222" },
+	#endif // CARET_SCHEME_PATCH
 };
 /* -l option; if nonzero, dmenu uses vertical list with given number of lines */
 static unsigned int lines      = 0;
@@ -136,6 +154,20 @@ static int histnodup           = 1;	/* if 0, record repeated histories */
 static const char startpipe[] = "#";
 #endif // PIPEOUT_PATCH
 static const char worddelimiters[] = " ";
+
+#if VI_MODE_PATCH
+/*
+ * -vi option; if nonzero, vi mode is always enabled and can be
+ * accessed with the global_esc keysym + mod mask
+ */
+static unsigned int vi_mode = 1;
+static unsigned int start_mode = 0;			/* mode to use when -vi is passed. 0 = insert mode, 1 = normal mode */
+static Key global_esc = { XK_n, Mod1Mask };	/* escape key when vi mode is not enabled explicitly */
+static Key quit_keys[] = {
+	/* keysym	modifier */
+	{ XK_q,		0 }
+};
+#endif // VI_MODE_PATCH
 
 #if BORDER_PATCH
 /* Size of the window border */
