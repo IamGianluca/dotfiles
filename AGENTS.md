@@ -61,7 +61,7 @@ Skills used by both Claude Code and pi: `software-design`, `refactoring`, `testi
 
 Both link targets point at this repo directly rather than chaining through `~/.agents/`, keeping one level of indirection.
 
-`~/.agents/skills/` also holds eval skills installed by `npx skills` from [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills), tracked in its own `~/.agents/.skill-lock.json` and symlinked onward into `~/.claude/skills/`. Those are not tracked here — manage them with `npx skills`.
+`~/.agents/skills/` also holds skills installed by `npx skills` — the eval skills from [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) and `hunk-review` from [modem-dev/hunk](https://github.com/modem-dev/hunk). They are tracked in `~/.agents/.skill-lock.json` and bridged into `~/.claude/skills/`. Those are not tracked here — manage them with `npx skills`, and check after each `npx skills add` that the bridge link was created (`hunk-review` was missed once), since pi reads `~/.agents/` directly and will see a skill Claude Code cannot.
 
 Every `SKILL.md` needs both `name` and `description` frontmatter; pi and Claude Code both require them.
 
