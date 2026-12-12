@@ -59,6 +59,15 @@ def test_enrollment_expires_after_trial_period():
 - Write **docstrings for non-obvious public interfaces** — explain what and why, not how.
 - Keep functions short enough to understand in one reading. When extracting, prefer private helpers within the same module over new public abstractions.
 
+## Commits & Pull Requests
+
+- **No agent attribution.** Never add a `Co-Authored-By` trailer naming an
+  assistant, and never a "Generated with …" footer to a commit message or pull
+  request description. Commits and pull requests should read as mine alone.
+- **Conventional commits, with a scope** — `type(scope): imperative summary`,
+  e.g. `fix(statusbar): report AC power correctly`. Use the body to explain
+  why the change is needed, not what the diff already shows.
+
 ## When Suggesting Changes
 
 - Always explain **why** a change reduces complexity or improves the design, not just what the change is.
