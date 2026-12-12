@@ -1,7 +1,10 @@
-.PHONY: format lint tlp
+.PHONY: format format-check lint tlp
 
 format:
 	stylua .
+
+format-check:
+	stylua --check .
 
 lint:
 	shellcheck -S warning bin/statusbar/* install
