@@ -91,7 +91,7 @@ Prefix is `Ctrl+A`. Uses tpm for plugins. Session persistence via tmux-resurrect
 
 ### dwm Status Bar Scripts (`bin/statusbar/`)
 
-Shell scripts placed at `~/.local/bin/statusbar/` that feed system stats (battery, CPU temp, network, volume, etc.) to dwmblocks-async. Only relevant on Linux with dwm.
+Shell scripts placed at `~/.local/bin/statusbar/` that feed system stats to dwmblocks-async: kernel, battery, Wi-Fi link quality, volume, date, and clock. The set must match the `BLOCKS(X)` list in `dwmblocks-async/config.h` — add a script and a block entry together, or neither. Only relevant on Linux with dwm.
 
 ### Key Symlink Targets
 
