@@ -1,5 +1,8 @@
 #!/bin/bash
 
-# Date block: weekday and full month name, e.g. "Wed, June 04".
+# Date block: abbreviated weekday and month, e.g. "Thu, Dec 11". Both fields
+# are abbreviated so the block stays a constant 11 characters wide, whatever
+# the month: full month names would make it vary between 11 and 17 and shift
+# every block left of it.
 
-printf '%s %s' "" "$(date '+%a, %B %d')"
+printf '%s %s' "" "$(date '+%a, %b %d')"
