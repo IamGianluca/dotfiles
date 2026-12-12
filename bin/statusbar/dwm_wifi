@@ -1,19 +1,24 @@
 #!/bin/bash
 
-# Wi-Fi block: link quality of the first wireless interface as "45/70", with a
-# signal glyph chosen from its ratio to the driver-reported maximum (>= 6/7
-# full, >= 5/7 two thirds, else one third). Shows a struck-through glyph and
-# "0/70" when there is no wireless interface, no associated ESSID, or no
-# readable link quality.
+# Wi-Fi block: link quality of the first wireless interface as a percentage,
+# with a signal glyph chosen from that same ratio (>= 6/7 full, >= 5/7 two
+# thirds, else one third). Shows a struck-through glyph and "0%" when there is
+# no wireless interface, no associated ESSID, or no readable link quality.
 #
-# The interface comes from /proc/net/wireless rather than iwconfig, because
-# iwconfig also lists non-wireless interfaces (lo, docker0) and simply taking
-# its first line picks one of those. The denominator of the ratio is whatever
-# the driver reports — it is 70 here but may be 100 — so the glyph thresholds
-# are expressed as fractions of it, not as absolute values.
+# The percentage is quality/max, where max is whatever the driver reports — 70
+# here, 100 on some drivers — so the scale cancels out and nothing has to know
+# which one it is. The glyph thresholds compare the raw ratio rather than the
+# rounded percentage, so rounding can never flip an icon.
+#
+# The ratio comes from iwconfig; /proc/net/wireless is only used for the
+# interface name, because its quality column is a raw wext value (45 alongside
+# iwconfig's 45/70 here), not a percentage.
+#
+# iwconfig itself cannot supply the interface, since it also lists non-wireless
+# interfaces (lo, docker0) and taking its first line picks one of those.
 
 no_signal() {
-	printf '%s 0/70' "󰤭"
+	printf '%s 0%%' "󰤭"
 	exit 0
 }
 
@@ -38,6 +43,8 @@ quality=${ratio%%/*}
 max=${ratio#*/}
 ((max > 0)) || no_signal
 
+percent=$(((quality * 100 + max / 2) / max))
+
 if ((quality * 7 >= 6 * max)); then
 	icon="󰤨"
 elif ((quality * 7 >= 5 * max)); then
@@ -46,4 +53,4 @@ else
 	icon="󰤟"
 fi
 
-printf '%s %s/%s' "$icon" "$quality" "$max"
+printf '%s %s%%' "$icon" "$percent"

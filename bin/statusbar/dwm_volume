@@ -1,8 +1,7 @@
 #!/bin/bash
 
-# Volume block: default PipeWire sink volume in percent, rounded to the nearest
-# whole number, with a muted, low, medium, or high speaker glyph. No "%" sign
-# is printed.
+# Volume block: default PipeWire sink volume as a percentage, rounded to the
+# nearest whole number, with a muted, low, medium, or high speaker glyph.
 #
 # Prints nothing at all when wpctl cannot reach the sound server, so the block
 # disappears rather than showing stale state.
@@ -25,4 +24,4 @@ else
 	icon=""
 fi
 
-printf '%s %s' "$icon" "$vol"
+printf '%s %s%%' "$icon" "$vol"
