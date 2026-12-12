@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "gruvbox-dark-hard/gruvbox-dark-hard",
   "packages": [
     "git:github.com/hasit/pi-community-themes",
@@ -31,10 +31,13 @@
   "defaultTools": [
     "+codemode"
   ],
-  "tuiMode": "regular",
+  "tuiMode": "fullscreen",
   "hideThinkingBlock": false,
   "deviceId": "316f213a-9a56-4f61-b2d7-0e2e4775db9a",
   "extensionChangelogVersions": {
     "{\"source\":\"git:github.com/mitsuhiko/agent-stuff\",\"scope\":\"user\"}": "1.6.0"
-  }
+  },
+  "fullscreenScrollbar": "auto",
+  "fullscreenWheelScrollLines": 10,
+  "radiusIntroShown": true
 }
