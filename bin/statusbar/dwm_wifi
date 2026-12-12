@@ -2,8 +2,13 @@
 
 # Wi-Fi block: link quality of the first wireless interface as a percentage,
 # with a signal glyph chosen from that same ratio (>= 6/7 full, >= 5/7 two
-# thirds, else one third). Shows a struck-through glyph and "0%" when there is
-# no wireless interface, no associated ESSID, or no readable link quality.
+# thirds, else one third).
+#
+# A struck-through glyph and "0%" mean "not connected", which is only claimed
+# when there is an interface to be connected with. When instead the reading
+# itself is unavailable - no wireless-tools, or a driver that answers nothing -
+# the block prints nothing at all, matching dwm_volume: a block that cannot
+# measure should vanish rather than report a zero it invented.
 #
 # The percentage is quality/max, where max is whatever the driver reports — 70
 # here, 100 on some drivers — so the scale cancels out and nothing has to know
@@ -26,6 +31,8 @@ iface=$(awk 'NR > 2 { sub(/:$/, "", $1); print $1; exit }' /proc/net/wireless 2>
 [ -n "$iface" ] || no_signal
 
 out=$(iwconfig "$iface" 2>/dev/null)
+[ -n "$out" ] || exit 0
+
 [[ $out == *'ESSID:"'* ]] || no_signal
 
 # "…  Link Quality=45/70  Signal level=-65 dBm …", or Link Quality:N on older
@@ -41,7 +48,7 @@ ratio=${ratio%% *}
 
 quality=${ratio%%/*}
 max=${ratio#*/}
-((max > 0)) || no_signal
+((max > 0)) || exit 0
 
 percent=$(((quality * 100 + max / 2) / max))
 
