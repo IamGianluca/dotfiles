@@ -45,9 +45,10 @@ Leader key is `<Space>`. Plugins are loaded lazily; first launch on a new machin
 
 ### Claude Code (`claude/`)
 
+- `CLAUDE.md` — the one rule that holds in every project: no agent attribution on commits and pull requests
 - `settings.json` — model, theme, and permission defaults
 
-There is deliberately no global `CLAUDE.md`: the one instruction that has to apply in every project — no agent attribution on commits and pull requests — lives in pi's `AGENTS.md` with the rest of the agent guidance. `settings.json` is symlinked into `~/.claude/`, which also holds untracked machine-local state (sessions, history, plugins). Only that file is tracked, plus the shared skills below.
+Both are symlinked into `~/.claude/`, which also holds untracked machine-local state (sessions, history, plugins). Only these two files are tracked, plus the shared skills below. The attribution rule is stated in pi's `AGENTS.md` as well, because neither agent reads the other's file, and `~/.claude/` only ever loads a `CLAUDE.md` — Claude reads a project's `AGENTS.md` only when that project has no `CLAUDE.md`.
 
 ### Shared Agent Skills (`skills/`)
 
@@ -66,7 +67,7 @@ Every `SKILL.md` needs both `name` and `description` frontmatter; pi and Claude 
 
 ### pi (`pi/agent/`, Linux only)
 
-Agent-specific config: `AGENTS.md` (global instructions), `settings.json`, and TypeScript extensions. `AGENTS.md` is pi-only: pi's much smaller system prompt makes always-on design guidance worth its context cost there in a way it isn't for Claude, which is why the design sections were never mirrored into a `CLAUDE.md`. Claude Code gets no global instruction file at all.
+Agent-specific config: `AGENTS.md` (global instructions), `settings.json`, and TypeScript extensions. `AGENTS.md` is pi-only: pi's much smaller system prompt makes always-on design guidance worth its context cost there in a way it isn't for Claude, which gets only the attribution rule from `claude/CLAUDE.md`.
 
 ### Direnv (`direnv/direnvrc`)
 
@@ -105,6 +106,7 @@ Shell scripts placed at `~/.local/bin/statusbar/` that feed system stats to dwmb
 | `~/.config/ghostty/config` | `ghostty/config` (Linux only) |
 | `~/.config/direnv/direnvrc` | `direnv/direnvrc` |
 | `~/.config/rex/init.lua` | `rex/init.lua` (macOS only) |
+| `~/.claude/CLAUDE.md` | `claude/CLAUDE.md` |
 | `~/.claude/settings.json` | `claude/settings.json` |
 | `~/.claude/skills/<skill>` | `skills/<skill>/` (one link per skill) |
 | `~/.agents/skills/<skill>` | `skills/<skill>/` (one link per skill) |

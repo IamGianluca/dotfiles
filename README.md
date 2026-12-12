@@ -9,7 +9,7 @@ Personal dotfiles managed with [Dotbot](https://github.com/anishathalye/dotbot).
 | `zsh` | `oh-my-zsh` with Powerlevel10k theme. Plugins: `zsh-vi-mode`, `fzf`, `zsh-autosuggestions`, `direnv`, `zsh-syntax-highlighting`. |
 | `ghostty` | GPU-accelerated terminal emulator. |
 | `jj` | Jujutsu version control system. |
-| `claude` | Claude Code `settings.json`: model, theme, and permission defaults. Machine-local state (sessions, history, plugins) stays untracked in `~/.claude/`. |
+| `claude` | Claude Code `CLAUDE.md` (no agent attribution on commits and PRs) and `settings.json` (model, theme, permissions). Machine-local state (sessions, history, plugins) stays untracked in `~/.claude/`. |
 | `skills` | Agent skills shared by Claude Code and pi — software design, refactoring, testing, agent evals. Linked into `~/.agents/skills/` (read natively by pi) and bridged into `~/.claude/skills/`. |
 | `pi` | pi.dev agent config: `AGENTS.md` instructions, `settings.json`, and TypeScript extensions. |
 | `direnv` | Custom `layout_uv` and `layout_poetry` helpers for Python virtualenvs. |
