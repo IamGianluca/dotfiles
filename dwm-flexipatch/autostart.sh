@@ -1,4 +1,11 @@
-feh --bg-scale ~/Dropbox/ubuntu-mantic-wallpaper.png &
+# The wallpaper ships with the repo rather than being read from Dropbox, which
+# is not mounted yet when dwm starts. xsetroot keeps the desktop from going
+# uninitialised if the file is somehow missing.
+if [ -r "$HOME/.dwm/wallpaper.png" ]; then
+	feh --bg-scale "$HOME/.dwm/wallpaper.png" &
+else
+	xsetroot -solid '#282828'
+fi
 
 dropbox start &
 

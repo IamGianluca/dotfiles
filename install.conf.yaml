@@ -110,6 +110,10 @@
       if: *linux
       create: true
       path: dwm-flexipatch/autostart.sh
+    ~/.dwm/wallpaper.png:
+      if: *linux
+      create: true
+      path: dwm-flexipatch/wallpaper.png
     ~/.xinitrc:
       if: *linux
       path: dwm-flexipatch/xinitrc
