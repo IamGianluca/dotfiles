@@ -1,26 +1,21 @@
 #!/bin/bash
 
-# wpctl talks to PipeWire directly and reports the default sink, e.g.
-# "Volume: 0.45", with " [MUTED]" appended when muted.
-out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)
+out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null) || exit 0
 [ -n "$out" ] || exit 0
 
 vol=$(awk '{ printf "%d", $2 * 100 + 0.5 }' <<<"$out")
-vol_status=$(grep -o 'MUTED' <<<"$out")
+case $vol in
+'' | *[!0-9]*) exit 0 ;;
+esac
 
-if [ -n "$vol_status" ]
-then
-        vol_icon=" "
-elif [ ${vol} -eq 0 ]
-then
-        vol_icon=" "
-elif [ ${vol} -lt 50 ]
-then
-	vol_icon=" "
-        # vol_icon=" "
+if [[ $out == *MUTED* ]]; then
+	icon=""
+elif ((vol == 0)); then
+	icon=""
+elif ((vol < 50)); then
+	icon=""
 else
-        vol_icon=" "
-        # vol_icon=" "
+	icon=""
 fi
 
-printf "$vol_icon $vol"
+printf '%s %s' "$icon" "$vol"

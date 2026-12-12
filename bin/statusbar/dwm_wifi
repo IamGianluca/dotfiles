@@ -1,33 +1,37 @@
 #!/bin/bash
 
-# Get the name of the wireless interface
-interface=$(iwconfig 2>/dev/null | grep -o '^[[:alnum:]]\+' | head -n 1)
+no_signal() {
+	printf '%s 0/70' "󰤭"
+	exit 0
+}
 
-# Check if wireless interface exists
-if [[ -z "${interface}" ]]; then
-    printf "󰤭  0/70"
-    exit 0
-fi
+iface=$(awk 'NR > 2 { sub(/:$/, "", $1); print $1; exit }' /proc/net/wireless 2>/dev/null)
+[ -n "$iface" ] || no_signal
 
-# Get iwconfig output once
-iwconfig_output=$(iwconfig "${interface}")
+out=$(iwconfig "$iface" 2>/dev/null)
+[[ $out == *'ESSID:"'* ]] || no_signal
 
-# Check if we're connected to a network
-if ! grep -q "ESSID:\"" <<< "${iwconfig_output}"; then
-    printf "󰤭  0/70"
-    exit 0
-fi
+# "…  Link Quality=45/70  Signal level=-65 dBm …", or Link Quality:N on older
+# drivers. Cut at the end of that line first: the lines after it contain "="
+# too and would otherwise be swallowed by the prefix strip.
+line=${out#*Link Quality}
+line=${line%%$'\n'*}
+case $line in
+'='* | ':'*) ratio=${line:1} ;;
+*) ratio= ;;
+esac
+ratio=${ratio%% *}
 
-# Get link quality
-quality=$(grep -i quality <<< "${iwconfig_output}" | awk '{print $2}' | cut -d'=' -f2 | cut -d'/' -f1)
+quality=${ratio%%/*}
+max=${ratio#*/}
+((max > 0)) || no_signal
 
-# Set icon based on quality
-if [[ "${quality}" -ge 60 ]]; then
-    wifi_icon="󰤨"
-elif [[ "${quality}" -ge 50 ]]; then
-    wifi_icon="󰤥"
+if ((quality * 7 >= 6 * max)); then
+	icon="󰤨"
+elif ((quality * 7 >= 5 * max)); then
+	icon="󰤥"
 else
-    wifi_icon="󰤟"
+	icon="󰤟"
 fi
 
-printf "%s %s/70" "${wifi_icon}" "${quality}"
+printf '%s %s/%s' "$icon" "$quality" "$max"

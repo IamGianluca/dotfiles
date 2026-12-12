@@ -1,25 +1,27 @@
 #!/bin/bash
 
-bat_capacity=$(</sys/class/power_supply/BAT0/capacity)
-bat_status=$(</sys/class/power_supply/BAT0/status)
+bat=/sys/class/power_supply/BAT0
 
-if [ $bat_status == "Charging" ]
-then
-	battery_icon=""
-elif [ $bat_capacity -lt 15 ]
-then
-	battery_icon=" "
-elif [ $bat_capacity -lt 35 ] && [ $bat_capacity -ge 15 ]
-then
-	battery_icon=" "
-elif [ $bat_capacity -lt 60 ] && [ $bat_capacity -ge 35 ]
-then
-	battery_icon=" "
-elif [ $bat_capacity -lt 90 ] && [ $bat_capacity -ge 60 ]
-then
-	battery_icon=" "
+read -r capacity < "$bat/capacity" || exit 0
+read -r status < "$bat/status" || exit 0
+
+case $status in
+"Charging" | "Full" | "Not charging")
+	printf '%s %s%%' "" "$capacity"
+	exit 0
+	;;
+esac
+
+if ((capacity < 15)); then
+	icon=""
+elif ((capacity < 35)); then
+	icon=""
+elif ((capacity < 60)); then
+	icon=""
+elif ((capacity < 90)); then
+	icon=""
 else
-	battery_icon=" "
+	icon=""
 fi
 
-printf "$battery_icon $bat_capacity%%"
+printf '%s %s%%' "$icon" "$capacity"

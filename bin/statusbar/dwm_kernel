@@ -1,7 +1,5 @@
 #!/bin/bash
 
-icon=""
-kernel_version="$(uname -r)"
-kernel_cleaned="${kernel_version%-*}"
+kernel_version=$(uname -r)
 
-printf "$icon $kernel_cleaned"
+printf '%s %s' "" "${kernel_version%-*}"

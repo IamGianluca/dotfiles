@@ -1,4 +1,3 @@
 #!/bin/bash
 
-icon=""
-printf "$icon $(date '+%a, %B %d')"
+printf '%s %s' "" "$(date '+%a, %B %d')"
