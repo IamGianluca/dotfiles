@@ -179,9 +179,6 @@ export PYTHONDONTWRITEBYTECODE=1
 # use ipdb as interactive debugger
 export PYTHONBREAKPOINT=ipdb.set_trace
 
-# needed by lua-language-server
-alias luamake=/home/gianluca/git/lua-language-server/3rd/luamake/luamake
-
 # source binaries needed by dwmblocks
 export PATH=$PATH:$HOME/.local/bin/statusbar/
 
@@ -244,4 +241,4 @@ node() { _lazy_load_nvm; node "$@"; }
 npm()  { _lazy_load_nvm; npm "$@"; }
 
 # Added by the Hunk installer (https://hunk.dev)
-export PATH='/home/gianluca/.hunk/bin':"$PATH"
+export PATH="$HOME/.hunk/bin":"$PATH"
