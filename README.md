@@ -13,7 +13,7 @@ Personal dotfiles managed with [Dotbot](https://github.com/anishathalye/dotbot).
 | `skills` | Agent skills shared by Claude Code and pi — software design, refactoring, testing, agent evals. Linked into `~/.agents/skills/` (read natively by pi) and bridged into `~/.claude/skills/`. |
 | `pi` | pi.dev agent config: `AGENTS.md` instructions, `settings.json`, and TypeScript extensions. |
 | `direnv` | Custom `layout_uv` and `layout_poetry` helpers for Python virtualenvs. |
-| `dwm` | Window manager config, `dwmblocks-async` status bar scripts (battery, CPU temp, network, volume, etc.). Safe to ignore if not using dwm. |
+| `dwm` | Window manager config, `dwmblocks-async` status bar scripts (kernel, battery, wifi, volume, date, clock). Safe to ignore if not using dwm. |
 
 ## Installation
 
