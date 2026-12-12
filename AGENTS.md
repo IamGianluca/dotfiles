@@ -45,10 +45,10 @@ Leader key is `<Space>`. Plugins are loaded lazily; first launch on a new machin
 
 ### Claude Code (`claude/`)
 
-- `CLAUDE.md` — the one rule that holds in every project: no agent attribution on commits and pull requests
+- `CLAUDE.md` — the conventions that hold in every project: no agent attribution on commits and pull requests, and conventional commit messages with a scope
 - `settings.json` — model, theme, and permission defaults
 
-Both are symlinked into `~/.claude/`, which also holds untracked machine-local state (sessions, history, plugins). Only these two files are tracked, plus the shared skills below. The attribution rule is stated in pi's `AGENTS.md` as well, because neither agent reads the other's file, and `~/.claude/` only ever loads a `CLAUDE.md` — Claude reads a project's `AGENTS.md` only when that project has no `CLAUDE.md`.
+Both are symlinked into `~/.claude/`, which also holds untracked machine-local state (sessions, history, plugins). Only these two files are tracked, plus the shared skills below. Those two conventions are stated in pi's `AGENTS.md` as well, worded identically so any drift shows up in a diff: neither agent reads the other's file, and `~/.claude/` only ever loads a `CLAUDE.md` — Claude reads a project's `AGENTS.md` only when that project has no `CLAUDE.md`.
 
 ### Shared Agent Skills (`skills/`)
 
