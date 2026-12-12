@@ -1,5 +1,17 @@
 #!/bin/bash
 
+# Wi-Fi block: link quality of the first wireless interface as "45/70", with a
+# signal glyph chosen from its ratio to the driver-reported maximum (>= 6/7
+# full, >= 5/7 two thirds, else one third). Shows a struck-through glyph and
+# "0/70" when there is no wireless interface, no associated ESSID, or no
+# readable link quality.
+#
+# The interface comes from /proc/net/wireless rather than iwconfig, because
+# iwconfig also lists non-wireless interfaces (lo, docker0) and simply taking
+# its first line picks one of those. The denominator of the ratio is whatever
+# the driver reports — it is 70 here but may be 100 — so the glyph thresholds
+# are expressed as fractions of it, not as absolute values.
+
 no_signal() {
 	printf '%s 0/70' "󰤭"
 	exit 0

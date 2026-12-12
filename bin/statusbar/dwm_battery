@@ -1,5 +1,14 @@
 #!/bin/bash
 
+# Battery block: charge percentage from /sys/class/power_supply/BAT0, preceded
+# by a bolt glyph while on AC power and otherwise by a battery glyph whose fill
+# level tracks the charge (<15, <35, <60, <90, else full).
+#
+# "Full" and "Not charging" count as on AC power: the latter is what a
+# charge-threshold setup (tlp stops at 80% here) reports for most of the time
+# the machine is plugged in, and it would otherwise be read as a discharge
+# level.
+
 bat=/sys/class/power_supply/BAT0
 
 read -r capacity < "$bat/capacity" || exit 0

@@ -1,3 +1,5 @@
 #!/bin/bash
 
+# Clock block: current time as 12-hour with an AM/PM suffix, e.g. "03:42 PM".
+
 printf '%s %s' "" "$(date '+%I:%M %p')"

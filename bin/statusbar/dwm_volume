@@ -1,5 +1,12 @@
 #!/bin/bash
 
+# Volume block: default PipeWire sink volume in percent, rounded to the nearest
+# whole number, with a muted, low, medium, or high speaker glyph. No "%" sign
+# is printed.
+#
+# Prints nothing at all when wpctl cannot reach the sound server, so the block
+# disappears rather than showing stale state.
+
 out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null) || exit 0
 [ -n "$out" ] || exit 0
 

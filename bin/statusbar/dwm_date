@@ -1,3 +1,5 @@
 #!/bin/bash
 
+# Date block: weekday and full month name, e.g. "Wed, June 04".
+
 printf '%s %s' "" "$(date '+%a, %B %d')"
