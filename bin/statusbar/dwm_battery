@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Battery block: charge percentage from /sys/class/power_supply/BAT0, preceded
+# Battery block: charge percentage from /sys/class/power_supply/BAT*, preceded
 # by a bolt glyph while on AC power and otherwise by a battery glyph whose fill
 # level tracks the charge (<15, <35, <60, <90, else full).
 #
@@ -9,10 +9,16 @@
 # the machine is plugged in, and it would otherwise be read as a discharge
 # level.
 
-bat=/sys/class/power_supply/BAT0
+# Any battery will do: it is BAT0 here, BAT1 on machines that number them
+# differently. Checked up front so a machine without one exits quietly instead
+# of letting the shell report a failed redirection.
+for bat in /sys/class/power_supply/BAT*; do
+	[ -r "$bat/capacity" ] && break
+done
+[ -r "$bat/status" ] || exit 0
 
-read -r capacity < "$bat/capacity" || exit 0
-read -r status < "$bat/status" || exit 0
+read -r capacity < "$bat/capacity"
+read -r status < "$bat/status"
 
 case $status in
 "Charging" | "Full" | "Not charging")
