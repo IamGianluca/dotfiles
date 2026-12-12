@@ -113,10 +113,14 @@
       if: *linux
       create: true
       path: dwm-flexipatch/autostart.sh
+    ~/.dwm/wallpapers:
+      if: *linux
+      create: true
+      path: dwm-flexipatch/wallpapers
     ~/.dwm/wallpaper.png:
       if: *linux
       create: true
-      path: dwm-flexipatch/wallpaper.png
+      path: dwm-flexipatch/wallpapers/pacman-ghosts.png
     ~/.xinitrc:
       if: *linux
       path: dwm-flexipatch/xinitrc
