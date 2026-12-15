@@ -23,7 +23,7 @@
 # interfaces (lo, docker0) and taking its first line picks one of those.
 
 no_signal() {
-	printf '%s 0%%' "󰤭"
+	printf '%s %3s%%' "󰤭" 0
 	exit 0
 }
 
@@ -60,4 +60,4 @@ else
 	icon="󰤟"
 fi
 
-printf '%s %s%%' "$icon" "$percent"
+printf '%s %3s%%' "$icon" "$percent"
