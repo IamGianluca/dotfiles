@@ -7,7 +7,7 @@ format-check:
 	stylua --check .
 
 lint:
-	shellcheck -S warning bin/statusbar/* install
+	shellcheck -S warning bin/claude-desktop bin/statusbar/* install
 
 tlp:
 	sudo install -Dm 0644 tlp/tlp.d/99-battery.conf /etc/tlp.d/99-battery.conf

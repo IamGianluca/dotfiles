@@ -136,6 +136,15 @@
       if: *linux
       create: true
       path: systemd/xdg-desktop-portal-gtk-restart.conf
+    ~/.config/environment.d/10-local-bin-path.conf:
+      if: *linux
+      create: true
+      force: true
+      path: systemd/10-local-bin-path.conf
+    ~/.local/bin/claude-desktop:
+      if: *linux
+      force: true
+      path: bin/claude-desktop
     ~/.local/bin/statusbar:
       if: *linux
       path: bin/statusbar/
