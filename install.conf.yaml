@@ -93,11 +93,6 @@
       create: true
       force: true
       path: pi/agent/settings.json
-    ~/.pi/agent/extensions:
-      if: *linux
-      create: true
-      force: true
-      path: pi/agent/extensions/
     ~/.config/nvim: 
       force: true
       path: nvim/
